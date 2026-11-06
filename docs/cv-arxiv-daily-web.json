@@ -340,6 +340,17 @@
             "abstract": "We present our solution to the job recommendation task for RecSys Challenge 2016. The main contribution of our work is to combine temporal learning with sequence modeling to capture complex user-item activity patterns to improve job recommendations. First, we propose a time-based ranking model applied to historical observations and a hybrid matrix factorization over time re-weighted interactions. Second, we exploit sequence properties in user-items activities and develop a RNN-based recommendation model. Our solution achieved 5$^{th}$ place in the challenge among more than 100 participants. Notably, the strong performance of our RNN approach shows a promising new direction in employing sequence modeling for recommendation systems.",
             "primary_category": "cs.LG",
             "code_url": "null"
+        },
+        "2610.05787": {
+            "title": "Constraint-Aware Conversational Job Recommendation in Code-Mixed Low-Resource Settings",
+            "authors": "Md Arman Hossain, Mubashir Jawad, Fariha Khandaker Moon, Sonia Binte Siraj, Masfiqur Rahaman, Raihan ul Islam, Ahmed Wasif Reza, Nafis Sadeq",
+            "first_author": "Md Arman Hossain",
+            "url": "https://arxiv.org/abs/2610.05787",
+            "pdf_url": "https://arxiv.org/abs/2610.05787",
+            "publish_date": "2026-10-05",
+            "abstract": "Conversational job recommendation requires jointly modeling semantic relevance, user preferences, eligibility requirements, and the noisy language used in real-world career discussions. These challenges are especially pronounced in low-resource, code-mixed settings, where strict constraint matching can incorrectly eliminate otherwise suitable jobs. We introduce JobCCC, a conversational job recommendation benchmark for Bangladesh comprising 22,410 structured job postings and 988 multi-turn career-advice dialogues derived from regional Reddit communities. Each dialogue is annotated with evolving seeker preferences and linked to a ground-truth job, and is evaluated in semantically equivalent English and Romanized Bangla--English variants. We compare sparse BM25 retrieval, multilingual dense retrieval, and their hard-constraint-filtered counterparts against Weighted Soft-Constraint-Aware Ranking (W-SCAR), our multi-criteria ranking framework that combines lexical relevance, semantic relevance, and graded utilities for experience, location, education, and salary using the Technique for Order Preference by Similarity to Ideal Solution (TOPSIS). Experiments reveal that strict filtering consistently degrades retrieval because incomplete extraction and brittle attribute matching irreversibly remove relevant jobs. W-SCAR avoids destructive pruning and achieves more balanced performance across the two language conditions, obtaining 37.37% and 38.43% Hit@10 on English and Banglish, respectively. The code and dataset are publicly available at \\href{https://github.com/M-Jawad01/Conversational-Job-Recommendation-System-LLM}{GitHub} and \\href{https://huggingface.co/datasets/Armans33115/JobCCC-Conversational-Job-Recommendation-Bangladesh}{Hugging Face}, respectively.",
+            "primary_category": "cs.IR",
+            "code_url": "null"
         }
     },
     "Talent Recommendation": {
@@ -717,6 +728,17 @@
             "publish_date": "2026-09-20",
             "abstract": "This paper presents a comparative evaluation of dense embedding models for semantic candidate-job matching in high-volume staffing workflows. Incoming job descriptions are converted into structured English search text and language-specific keywords through LLM-based parsing, and candidate profiles are indexed as semantically enriched resume representations. We evaluate EmbeddingGemma (base) against EmbeddingGemma fine-tuned with Cached Multiple Negatives Ranking Loss (MNRL) within a unified hybrid retrieval pipeline that fuses vector similarity and full-text relevance via reciprocal rank fusion (RRF), and benchmark both against the MPNet model on a batch comparative evaluation dataset scored through the deployed job-candidate matching scoring pipeline. We further document, with mathematical detail, the broader set of contrastive fine-tuning objectives considered during model development (including AnglE/CoSENT-style refinement) and the empirical rationale for retaining Cached-MNRL-only adaptation as the preferred configuration. To support reproducible model selection, we define a broader evaluation framework comprising standard information retrieval metrics (Recall@K, mean reciprocal rank, nDCG) under the exact hybrid-retrieval protocol; the metrics used for the evaluation reported in this paper are fine-tuning convergence diagnostics and a batch comparative evaluation using the deployed AI-Match score and an independent LLM-as-a-Judge relevance score, and we state this scope explicitly rather than implying the full framework was measured. The paper addresses the gap between general-purpose embedding benchmarks and enterprise job-candidate matching constraints, providing a structured basis for comparing embedding strategies under realistic job-candidate retrieval conditions.",
             "primary_category": "cs.IR",
+            "code_url": "null"
+        },
+        "2611.00708": {
+            "title": "von Neumann-Morgenstern stable sets in job matching problems",
+            "authors": "Madhuparna Karmokar, Debasis Mishra",
+            "first_author": "Madhuparna Karmokar",
+            "url": "https://arxiv.org/abs/2611.00708",
+            "pdf_url": "https://arxiv.org/abs/2611.00708",
+            "publish_date": "2026-10-31",
+            "abstract": "We show that a von Neumann-Morgenstern (vNM) stable set generically exists in the many-to-one job-matching model. Unlike the core, which can be empty in this model, a vNM stable set exists whenever there is a unique efficient matching: the set of all individually rational (IR) and efficient outcomes form a vNM stable set. If an economy has multiple efficient matchings, a vNM stable set may not exist. If the vNM stable sets are required to be rich in a certain sense, then such a rich vNM stable set exists if and only if the set of efficient matchings is essentially unique, and the set of all efficient and IR outcomes forms the unique rich vNM stable set.",
+            "primary_category": "econ.TH",
             "code_url": "null"
         }
     }

@@ -2,11 +2,12 @@
 layout: default
 ---
 
-## Updated on 2026-10-01
+## Updated on 2026-11-06
 ## Job Recommendation
 
 | Publish Date | Title | Authors | PDF | Code |
 |:---|:---|:---|:---|:---|
+| 2026-10-05 | **Constraint-Aware Conversational Job Recommendation in Code-Mixed Low-Resource Settings** | Md Arman Hossain, Mubashir Jawad, Fariha Khandaker Moon, Sonia Binte Siraj, Masfiqur Rahaman, Raihan ul Islam, Ahmed Wasif Reza, Nafis Sadeq | [Link](https://arxiv.org/abs/2610.05787) | N/A |
 | 2026-05-26 | **Developing an Intelligent Job Recommendation System Using Semantic Retrieval and Explainable AI Techniques** | Hussein Al Awad, Khaled Fathi Omar | [Link](https://arxiv.org/abs/2605.27656) | N/A |
 | 2026-03-23 | **A Job I Like or a Job I Can Get: Designing Job Recommender Systems Using Field Experiments** | Guillaume Bied, Philippe Caillou, Bruno Crépon, Christophe Gaillac, Elia Pérennes, Michèle Sebag | [Link](https://arxiv.org/abs/2603.21699) | N/A |
 | 2026-02-03 | **De-conflating Preference and Qualification: Constrained Dual-Perspective Reasoning for Job Recommendation with Large Language Models** | Bryce Kan, Wei Yang, Emily Nguyen, Ganghui Yi, Bowen Yi, Chenxiao Yu, Yan Liu | [Link](https://arxiv.org/abs/2602.03097) | N/A |
@@ -53,6 +54,7 @@ layout: default
 
 | Publish Date | Title | Authors | PDF | Code |
 |:---|:---|:---|:---|:---|
+| 2026-10-31 | **von Neumann-Morgenstern stable sets in job matching problems** | Madhuparna Karmokar, Debasis Mishra | [Link](https://arxiv.org/abs/2611.00708) | N/A |
 | 2026-09-20 | **Semantic Candidate-Job Matching: A Comparative Evaluation of Dense Embedding Models in Hybrid Retrieval** | Sai Yashwant, Siddhartha Jain, Anurag Dubey, Samaroha Chatterjee, Gantala Thulsiram | [Link](https://arxiv.org/abs/2609.23307) | N/A |
 | 2026-07-17 | **From Skill Extraction to Multistakeholder Recommendation: A Two-Stage Framework for Bias Governance in Skills-Based Job Matching** | Andrea Forster, Gregor Autischer, Dominik Kowald, Simone Kopeinik | [Link](https://arxiv.org/abs/2607.15707) | N/A |
 | 2026-05-10 | **ConFit v3: Improving Resume-Job Matching with LLM-based Re-Ranking** | Xiao Yu, Ruize Xu, Chengyuan Xue, Junyu Chen, Matthew So, Shijun Ma, Bo Liu, Xiangye Liang, Zhou Yu | [Link](https://arxiv.org/abs/2605.09760) | N/A |
