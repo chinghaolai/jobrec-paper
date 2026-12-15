@@ -2,11 +2,13 @@
 layout: default
 ---
 
-## Updated on 2026-12-01
+## Updated on 2026-12-15
 ## Job Recommendation
 
 | Publish Date | Title | Authors | PDF | Code |
 |:---|:---|:---|:---|:---|
+| 2026-12-14 | **Automated Knowledge Graph Construction for Job Recommendation** | Roan Schellingerhout, Mesut Kaya, Toine Bogers, Francesco Barile, Nava Tintarev | [Link](https://arxiv.org/abs/2612.22270) | N/A |
+| 2026-09-08 | **An Empirical Study of Intersectional Fairness and Bias Mitigation in Job Recommendation Systems** | Resmin Hossain, Stefania Zourlidou, Tai Le Quy, Frank Hopfgartner | [Link](https://arxiv.org/abs/2612.17352) | N/A |
 | 2026-10-05 | **Constraint-Aware Conversational Job Recommendation in Code-Mixed Low-Resource Settings** | Md Arman Hossain, Mubashir Jawad, Fariha Khandaker Moon, Sonia Binte Siraj, Masfiqur Rahaman, Raihan ul Islam, Ahmed Wasif Reza, Nafis Sadeq | [Link](https://arxiv.org/abs/2610.05787) | N/A |
 | 2026-05-26 | **Developing an Intelligent Job Recommendation System Using Semantic Retrieval and Explainable AI Techniques** | Hussein Al Awad, Khaled Fathi Omar | [Link](https://arxiv.org/abs/2605.27656) | N/A |
 | 2026-03-23 | **A Job I Like or a Job I Can Get: Designing Job Recommender Systems Using Field Experiments** | Guillaume Bied, Philippe Caillou, Bruno Crépon, Christophe Gaillac, Elia Pérennes, Michèle Sebag | [Link](https://arxiv.org/abs/2603.21699) | N/A |
@@ -54,6 +56,7 @@ layout: default
 
 | Publish Date | Title | Authors | PDF | Code |
 |:---|:---|:---|:---|:---|
+| 2026-12-10 | **Cross-Lingual Parity in Candidate-Job Matching: Twin-Rank Evaluation of Multilingual Resume Retrieval** | Sai Yashwant, Shruti Bansal, Anurag Dubey, Pulkit Sharma, Brijesh Kumar Chaurasia | [Link](https://arxiv.org/abs/2612.16923) | N/A |
 | 2026-10-31 | **von Neumann-Morgenstern stable sets in job matching problems** | Madhuparna Karmokar, Debasis Mishra | [Link](https://arxiv.org/abs/2611.00708) | N/A |
 | 2026-09-20 | **Semantic Candidate-Job Matching: A Comparative Evaluation of Dense Embedding Models in Hybrid Retrieval** | Sai Yashwant, Siddhartha Jain, Anurag Dubey, Samaroha Chatterjee, Gantala Thulsiram | [Link](https://arxiv.org/abs/2609.23307) | N/A |
 | 2026-07-17 | **From Skill Extraction to Multistakeholder Recommendation: A Two-Stage Framework for Bias Governance in Skills-Based Job Matching** | Andrea Forster, Gregor Autischer, Dominik Kowald, Simone Kopeinik | [Link](https://arxiv.org/abs/2607.15707) | N/A |
