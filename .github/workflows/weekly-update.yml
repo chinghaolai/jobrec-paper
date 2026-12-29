@@ -1,0 +1,45 @@
+name: Weekly arXiv update
+
+# Runs the paper tracker every Monday and pushes the refreshed README / docs
+# back to the repository.
+on:
+  schedule:
+    # 00:00 UTC every Monday == 08:00 Monday in Asia/Taipei (UTC+8).
+    # cron is always evaluated in UTC.
+    - cron: "0 0 * * 1"
+  # Allows running it by hand from the Actions tab as well.
+  workflow_dispatch:
+
+# Needed so the job can push the commit it creates.
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run arXiv tracker
+        run: python daily_arxiv.py --config config.yaml
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: weekly arXiv update ($(date -u +%Y-%m-%d))"
+            git push
+          fi

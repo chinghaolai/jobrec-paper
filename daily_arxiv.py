@@ -56,10 +56,14 @@ def load_config(config_file: Path) -> dict:
 
     keyword_queries = {}
     for key, value in config.get("keywords", {}).items():
+        # Which arXiv field to query. Defaults to title ("ti"); a topic may set
+        # e.g. "all" to search every field (used for organisation/affiliation
+        # searches, since arXiv rarely populates the structured affiliation tag).
+        field = value.get("search_field", "ti")
         parts = []
         for term in value["filters"]:
-            # Search in title field; quote multi-word terms
-            parts.append(f'ti:"{term}"' if " " in term else f"ti:{term}")
+            # Quote multi-word terms so arXiv treats them as a phrase
+            parts.append(f'{field}:"{term}"' if " " in term else f"{field}:{term}")
         keyword_queries[key] = " OR ".join(parts)
 
     config["keyword_queries"] = keyword_queries
@@ -123,12 +127,21 @@ def _fetch_batch(query: str, start: int, batch: int, max_retries: int = 5) -> li
     return []
 
 
-def get_daily_papers(topic: str, query: str, max_results: int, filters: list = None) -> dict:
-    """Fetches papers from the arXiv HTTP API (no external library required)."""
+def get_daily_papers(topic: str, query: str, max_results: int, filters: list = None,
+                     match_fields: list = None) -> dict:
+    """Fetches papers from the arXiv HTTP API (no external library required).
+
+    `match_fields` names which parts of each returned entry the filter terms are
+    checked against (any of: title, abstract, comment, authors). It defaults to
+    ["title"], preserving the original title-only behaviour. For organisation
+    searches (e.g. LinkedIn) the org name rarely appears in the title but is
+    usually stated in the abstract/comment, so those fields are matched instead.
+    """
     papers = {}
     start = 0
     batch_size = min(max_results, 500)  # arXiv recommends ≤ 500 per call
     match_terms = [f.lower() for f in (filters or [topic])]
+    match_fields = match_fields or ["title"]
 
     while start < max_results:
         try:
@@ -141,9 +154,20 @@ def get_daily_papers(topic: str, query: str, max_results: int, filters: list = N
             break
 
         for entry in entries:
-            title = re.sub(r"\s+", " ", _text(entry, "atom:title"))
+            title   = re.sub(r"\s+", " ", _text(entry, "atom:title"))
+            summary = re.sub(r"\s+", " ", _text(entry, "atom:summary"))
+            comment = re.sub(r"\s+", " ", _text(entry, "arxiv:comment"))
+            author_els = entry.findall("atom:author", _NS)
+            authors = get_authors(author_els)
 
-            if not any(term in title.lower() for term in match_terms):
+            field_text = {
+                "title":    title,
+                "abstract": summary,
+                "comment":  comment,
+                "authors":  authors,
+            }
+            haystack = " ".join(field_text.get(fld, "") for fld in match_fields).lower()
+            if not any(term in haystack for term in match_terms):
                 continue
 
             entry_id = _text(entry, "atom:id")
@@ -155,9 +179,6 @@ def get_daily_papers(topic: str, query: str, max_results: int, filters: list = N
             published = _text(entry, "atom:published")
             pub_date = published[:10] if published else "N/A"
 
-            summary = re.sub(r"\s+", " ", _text(entry, "atom:summary"))
-            author_els = entry.findall("atom:author", _NS)
-
             primary_cat_el = entry.find("arxiv:primary_category", _NS)
             primary_category = primary_cat_el.get("term", "") if primary_cat_el is not None else ""
 
@@ -165,7 +186,7 @@ def get_daily_papers(topic: str, query: str, max_results: int, filters: list = N
 
             papers[paper_key] = {
                 "title": title,
-                "authors": get_authors(author_els),
+                "authors": authors,
                 "first_author": get_authors(author_els, first_author=True),
                 "url": f"{ARXIV_ABS_URL}{paper_key}",
                 "pdf_url": f"{ARXIV_ABS_URL}{paper_key}",
@@ -292,6 +313,7 @@ def main(**config):
             query=query,
             max_results=config.get("max_results", 200),
             filters=keyword_cfg.get(topic, {}).get("filters"),
+            match_fields=keyword_cfg.get(topic, {}).get("match_fields"),
         )
         if result.get(topic):
             data_collector.append(result)

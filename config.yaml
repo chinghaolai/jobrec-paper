@@ -28,3 +28,12 @@ keywords:
         filters: ["Talent Recommendation", "Talent Recommender", "Candidate Recommendation"]
     "Person-Job Fit":
         filters: ["Person-Job Fit", "Person-Job Matching", "Talent-Job Matching", "Resume-Job Matching", "Job Matching"]
+    # Papers from the LinkedIn team. arXiv does not expose a reliable affiliation
+    # field, so we query every field for "LinkedIn" and then keep only papers
+    # that mention it in the title/abstract/comment (where the team states they
+    # built/deployed the work at LinkedIn), rather than papers that merely cite
+    # LinkedIn in their body or references.
+    "LinkedIn Team Publications":
+        filters: ["LinkedIn"]
+        search_field: "all"
+        match_fields: ["title", "abstract", "comment"]
