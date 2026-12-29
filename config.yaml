@@ -28,6 +28,8 @@ keywords:
         filters: ["Talent Recommendation", "Talent Recommender", "Candidate Recommendation"]
     "Person-Job Fit":
         filters: ["Person-Job Fit", "Person-Job Matching", "Talent-Job Matching", "Resume-Job Matching", "Job Matching"]
+    "Explainable Recommendation":
+        filters: ["Explainable Recommendation", "Explainable Recommender", "Explainable Recommendations", "Recommendation Explanation", "Interpretable Recommendation", "Interpretable Recommender", "Explaining Recommendation"]
     # Papers from the LinkedIn team. arXiv does not expose a reliable affiliation
     # field, so instead of the noisy "any mention of LinkedIn" (which also pulls
     # in external papers that merely study the platform), we look for the strong
